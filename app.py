@@ -353,8 +353,10 @@ def edit_profile():
 
     return render_template("edit_profile.html")
 
-if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
+# CREATE DATABASE TABLES
+with app.app_context():
+    db.create_all()
 
+# RUN APPLICATION
+if __name__ == "__main__":
     app.run(debug=True)
