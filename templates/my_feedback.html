@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-container">
+    <h1>My Feedback</h1>
+    <p>View your submitted feedback and sentiment analysis.</p>
+
+    {% if records %}
+        {% for record in records %}
+            <div class="feedback-card">
+                <h3>{{ record.category }}</h3>
+
+                <p><strong>Rating:</strong> {{ record.rating }}/5</p>
+
+                <p><strong>Feedback:</strong> {{ record.message }}</p>
+
+                <p><strong>Sentiment:</strong>
+                    {{ record.sentiment }}
+                </p>
+
+                <p><strong>Status:</strong> {{ record.status }}</p>
+
+                <p><strong>Date:</strong>
+                    {{ record.created_at.strftime('%d-%m-%Y %H:%M') }}
+                </p>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>You have not submitted any feedback yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('feedback') }}">Submit New Feedback</a>
+</section>
+
+{% endblock %}

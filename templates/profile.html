@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="profile-dashboard">
+
+    <h1>My Profile</h1>
+    <p class="profile-subtitle">Manage your FeedSphere account</p>
+
+    <div class="profile-header">
+
+        <div class="profile-avatar-large">
+            {{ current_user.username[0]|upper }}
+        </div>
+
+       
+<div class="profile-info">
+    <h2>{{ current_user.username }}</h2>
+    <p>{{ current_user.email }}</p>
+    <span class="account-status">Active User</span>
+
+    <br><br>
+
+    <a href="{{ url_for('edit_profile') }}" class="edit-profile-btn">
+        ✏️ Edit Profile
+    </a>
+</div>
+
+
+    </div>
+
+    <h2 class="profile-section-title">My Activity</h2>
+
+    <div class="profile-stat-container">
+
+        <div class="profile-stat-card">
+            <h3>Total Feedback</h3>
+            <h1>{{ total_feedback }}</h1>
+        </div>
+
+        <div class="profile-stat-card">
+            <h3>Positive Feedback</h3>
+            <h1>{{ positive_feedback }}</h1>
+        </div>
+
+        <div class="profile-stat-card">
+            <h3>Negative Feedback</h3>
+            <h1>{{ negative_feedback }}</h1>
+        </div>
+
+    </div>
+
+    <h2 class="profile-section-title">Account Features</h2>
+
+    <div class="profile-menu">
+
+        <a href="{{ url_for('my_feedback') }}">
+            <span>📝</span>
+            <div>
+                <h3>My Feedback</h3>
+                <p>View all your submitted feedback.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('feedback') }}">
+            <span>✍️</span>
+            <div>
+                <h3>Submit Feedback</h3>
+                <p>Share your experience with us.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('analytics') }}">
+            <span>📊</span>
+            <div>
+                <h3>Analytics</h3>
+                <p>Explore feedback analytics.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <span>🚪</span>
+            <div>
+                <h3>Logout</h3>
+                <p>Sign out of your account.</p>
+            </div>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

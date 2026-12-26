@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-container">
+    <h1>FeedSphere Analytics</h1>
+    <p>AI-powered feedback sentiment overview</p>
+
+    <div class="dashboard-stats">
+
+        <div class="feedback-card">
+            <h3>Total Feedback</h3>
+            <h2>{{ total_feedback }}</h2>
+        </div>
+
+        <div class="feedback-card">
+            <h3>Positive Feedback</h3>
+            <h2>{{ positive }}</h2>
+        </div>
+
+        <div class="feedback-card">
+            <h3>Negative Feedback</h3>
+            <h2>{{ negative }}</h2>
+        </div>
+
+        <div class="feedback-card">
+            <h3>Neutral Feedback</h3>
+            <h2>{{ neutral }}</h2>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
